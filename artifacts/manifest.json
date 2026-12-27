@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+  "created": "2026-12-27T17:21:34Z",
+  "harness": {
+    "name": "plan-verify",
+    "model_api": "google-cloud/claude-opus-5-5",
+    "tree": "b54ad059ac3a6159b45b717af75fa8dd357cac2cf8d3c2f889691dabc5092369",
+    "files": {
+      ".gitignore": "100644 fda3ba9bfb473fac576abce66431240652b74131",
+      "LICENSE": "100644 261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "README.md": "100644 9dc6428ddd9d2822d70477e4ff7c8bf466e150f8",
+      "ifc_generator.py": "100644 27020e5ffb6f65de17dcf0dd47347e13c72aa32d",
+      "ifc_validator.py": "100644 60097e99d31debec38e6f1a802376413f8f705e5",
+      "requirements.txt": "100644 13ba6dbe5a230d71da63dd42ee49e86f580056dc",
+      "serve.py": "100644 2cd1b88592dc87882868462459eb40aacf116953",
+      "site_constraint_checker.py": "100644 acf7a1a5167faa7cd56870b45caa8012b34e7a0f",
+      "site_optimizer.py": "100644 4916b5de437b341248a5f615671762714a4ccc9e",
+      "submission.yaml": "100644 7c501cac7d9517e725bae9471237e9ed5cf1fed0",
+      "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
+      "tests/test_ifc_validator.py": "100644 a0e40c67acd4964e00958f80ed4344dc72f1df86",
+      "tests/test_site_constraint_checker.py": "100644 f07e083d50ddd0a0bfe25b5e846e31766b7488f8",
+      "tests/test_site_optimizer.py": "100644 778d7a665319ed94920ee7d2caf0f463fdd6bac3"
+    },
+    "commit": "777aaf132e0b695252817ce6d0bffd1caacd1d68",
+    "dirty": true
+  },
+  "tasks": {
+    "data-center-site-model": {
+      "run": "smoke-test-11",
+      "trial": "data-center-site-model__pXzKBft",
+      "ended": "ok",
+      "reward": 0.382,
+      "tree": "b54ad059ac3a6159b45b717af75fa8dd357cac2cf8d3c2f889691dabc5092369",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "ce1919bb3be3ceec40ea541daf6b9064d81be3cd"
+      },
+      "final_message": "7f18f551b55b24e16708b84d098ff770f122d317",
+      "deleted": [],
+      "skipped": []
+    }
+  }
+}
