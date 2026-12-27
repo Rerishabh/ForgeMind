@@ -410,6 +410,15 @@ class SiteConstraintCheckerTests(unittest.TestCase):
     for cid in ("c1", "c2", "c6", "c16", "c17"):
       self.assertEqual(rep_u["constraints"][cid]["status"], "UNVERIFIED")
 
+  def test_parse_brief_thresholds_p6_002_c14_cap_with_decimals(self):
+    brief = (
+        "Phase 1 utility quantities are separately capped: the weighted sum of "
+        "Phase 1 medium-voltage length (x1.0) and Phase 1 roadway length (x0.3) "
+        "shall not exceed 314."
+    )
+    thresh = site_constraint_checker.parse_brief_thresholds(brief)
+    self.assertEqual(thresh["phase1_objective_cap"], 314.0)
+
 
 if __name__ == "__main__":
   unittest.main(verbosity=2)

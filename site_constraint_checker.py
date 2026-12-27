@@ -387,7 +387,7 @@ def parse_brief_thresholds(brief: str) -> dict[str, float | None]:
           brief,
       ),
       "phase1_objective_cap": _match_float(
-          r"Phase\s+1\s+utility\s+quantities[^.]*?shall\s+not\s+exceed\s+(\d+(?:\.\d+)?)\b",
+          r"Phase\s+1\s+utility\s+quantities(?:[^.]|\.(?=\d))*?\bshall\s+not\s+exceed\s+(\d+(?:\.\d+)?)\b",
           brief,
       ),
   }

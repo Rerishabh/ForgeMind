@@ -217,6 +217,31 @@ def _target_near_building(
   return min(candidates, key=lambda p: math.hypot(p[0] - ref[0], p[1] - ref[1]))
 
 
+def _sample_polyline_points(
+    geom: list[list[float]],
+    step: float = 10.0,
+) -> list[tuple[float, float]]:
+  """Returns vertices and intermediate sampled points along a polyline."""
+  pts: list[tuple[float, float]] = []
+  for i, p in enumerate(geom):
+    cur = (float(p[0]), float(p[1]))
+    if i == 0:
+      pts.append(cur)
+      continue
+    prev = (float(geom[i - 1][0]), float(geom[i - 1][1]))
+    d = math.hypot(cur[0] - prev[0], cur[1] - prev[1])
+    if d > step:
+      n_seg = max(2, int(math.ceil(d / step)))
+      for k in range(1, n_seg):
+        t = k / n_seg
+        pts.append((
+            round(prev[0] + t * (cur[0] - prev[0]), 2),
+            round(prev[1] + t * (cur[1] - prev[1]), 2),
+        ))
+    pts.append(cur)
+  return pts
+
+
 def _route_networks(
     buildings: list[dict[str, Any]],
     agent_view: dict[str, Any],
@@ -248,27 +273,57 @@ def _route_networks(
   edges: list[dict[str, Any]] = []
   nodes = ["GATE", "UTILITY"] + [b["id"] for b in buildings]
 
-  # Phase 1 and Phase 2 roads
+  # Phase 1 and Phase 2 roads: connect greedily to nearest point on existing road tree
   p1_targets = [b for b in buildings if b["phase"] == 1 and b["type"] in scc.ACCESS_REQUIRED_TYPES]
   p2_targets = [b for b in buildings if b["phase"] > 1 and b["type"] in scc.ACCESS_REQUIRED_TYPES]
 
-  cur_hub = gate_pt
-  for idx, b in enumerate(sorted(p1_targets, key=lambda x: math.hypot(scc.centroid(x["footprint"])[0] - gate_pt[0], scc.centroid(x["footprint"])[1] - gate_pt[1])), 1):
-    tgt = _target_near_building(b, cur_hub, offset=3.0, all_buildings=buildings)
-    geom = _astar_route(cur_hub, tgt, bbox, step, road_blocks)
+  p1_tree: list[tuple[tuple[float, float], str]] = [(gate_pt, "GATE")]
+  remaining_p1 = list(p1_targets)
+  idx = 0
+  while remaining_p1:
+    idx += 1
+    best_b = min(
+        remaining_p1,
+        key=lambda x: min(
+            math.hypot(scc.centroid(x["footprint"])[0] - tp[0], scc.centroid(x["footprint"])[1] - tp[1])
+            for tp, _ in p1_tree
+        ),
+    )
+    remaining_p1.remove(best_b)
+    bc = scc.centroid(best_b["footprint"])
+    src_pt, src_node = min(p1_tree, key=lambda item: math.hypot(bc[0] - item[0][0], bc[1] - item[0][1]))
+    tgt = _target_near_building(best_b, src_pt, offset=3.0, all_buildings=buildings)
+    geom = _astar_route(src_pt, tgt, bbox, step, road_blocks)
     nid = f"ROAD_P1_{idx}"
     networks.append({"id": nid, "type": "road", "width_m": 6.0, "phase": 1, "geom": geom})
-    edges.append({"u": "GATE" if idx == 1 else p1_targets[idx - 2]["id"], "v": b["id"], "type": "vehicle_access", "via": nid})
-    cur_hub = (geom[-1][0], geom[-1][1])
+    edges.append({"u": src_node, "v": best_b["id"], "type": "vehicle_access", "via": nid})
+    for pt in _sample_polyline_points(geom, step=step):
+      p1_tree.append((pt, best_b["id"]))
 
-  for idx, b in enumerate(p2_targets, 1):
-    tgt = _target_near_building(b, cur_hub, offset=3.0, all_buildings=buildings)
-    geom = _astar_route(cur_hub, tgt, bbox, step, road_blocks)
+  p2_tree = list(p1_tree)
+  remaining_p2 = list(p2_targets)
+  idx = 0
+  while remaining_p2:
+    idx += 1
+    best_b = min(
+        remaining_p2,
+        key=lambda x: min(
+            math.hypot(scc.centroid(x["footprint"])[0] - tp[0], scc.centroid(x["footprint"])[1] - tp[1])
+            for tp, _ in p2_tree
+        ),
+    )
+    remaining_p2.remove(best_b)
+    bc = scc.centroid(best_b["footprint"])
+    src_pt, src_node = min(p2_tree, key=lambda item: math.hypot(bc[0] - item[0][0], bc[1] - item[0][1]))
+    tgt = _target_near_building(best_b, src_pt, offset=3.0, all_buildings=buildings)
+    geom = _astar_route(src_pt, tgt, bbox, step, road_blocks)
     nid = f"ROAD_P2_{idx}"
     networks.append({"id": nid, "type": "road", "width_m": 6.0, "phase": 2, "geom": geom})
-    edges.append({"u": b["id"], "v": p1_targets[-1]["id"] if p1_targets else "GATE", "type": "vehicle_access", "via": nid})
+    edges.append({"u": best_b["id"], "v": src_node, "type": "vehicle_access", "via": nid})
+    for pt in _sample_polyline_points(geom, step=step):
+      p2_tree.append((pt, best_b["id"]))
 
-  # MV routing (c7 + c12)
+  # MV routing (c7 + c12): connect to nearest point on existing MV tree
   subs = [b for b in buildings if b["type"] == "substation"]
   halls = [b for b in buildings if b["type"] == "data_hall"]
   entries = [u for u in (site.get("utility_entries") or []) if u.get("kind") == "power"]
@@ -276,7 +331,18 @@ def _route_networks(
     sub = subs[0]
     sub_c = scc.centroid(sub["footprint"])
     p2_blocks = [(b["footprint"], 1.0) for b in buildings if b["phase"] != 1]
-    p1_blocks = [(b["footprint"], 1.0) for b in buildings if b["phase"] == 1 and b["id"] != sub["id"]]
+    mv_tree: list[tuple[float, float]] = [
+        _target_near_building(sub, sub_c, offset=1.0),
+    ]
+    # Include perimeter target points of SUB in mv_tree
+    sxs = [p[0] for p in sub["footprint"]]
+    sys_ = [p[1] for p in sub["footprint"]]
+    mv_tree.extend([
+        (min(sxs) - 1.0, sub_c[1]),
+        (max(sxs) + 1.0, sub_c[1]),
+        (sub_c[0], min(sys_) - 1.0),
+        (sub_c[0], max(sys_) + 1.0),
+    ])
 
     if entries:
       ep = (float(entries[0]["point"][0]), float(entries[0]["point"][1]))
@@ -284,16 +350,18 @@ def _route_networks(
       geom_u = _astar_route(ep, sub_pt, bbox, step, p2_blocks)
       networks.append({"id": "MV_U", "type": "mv_power", "width_m": 0.0, "phase": 1, "geom": geom_u})
       edges.append({"u": "UTILITY", "v": sub["id"], "type": "utility_feed", "via": "MV_U"})
+      mv_tree.extend(_sample_polyline_points(geom_u, step=step))
 
-    for h in halls:
+    for h in sorted(halls, key=lambda x: (x["phase"], x["id"])):
       hc = scc.centroid(h["footprint"])
-      sp = _target_near_building(sub, hc, offset=1.0)
-      hp = _target_near_building(h, sub_c, offset=1.0)
+      sp = min(mv_tree, key=lambda pt: math.hypot(pt[0] - hc[0], pt[1] - hc[1]))
+      hp = _target_near_building(h, sp, offset=1.0)
       blocks = p2_blocks if h["phase"] == 1 else [(b["footprint"], 1.0) for b in buildings if b["phase"] != h["phase"]]
       geom_h = _astar_route(sp, hp, bbox, step, blocks)
       nid = f"MV_{h['id']}"
       networks.append({"id": nid, "type": "mv_power", "width_m": 0.0, "phase": h["phase"], "geom": geom_h})
       edges.append({"u": sub["id"], "v": h["id"], "type": "power_feed", "via": nid})
+      mv_tree.extend(_sample_polyline_points(geom_h, step=step))
 
   return networks, {"nodes": nodes, "edges": edges}
 
@@ -352,10 +420,10 @@ def _build_candidate_plan(
   fire_sep = float(thresh.get("fire_separation_m") or 28.0)
 
   program = list(agent_view.get("program") or [])
-  # Order: data_halls -> substation -> cooling_plant -> generator_yard -> berm -> retention
+  # Order: generator_yard -> berm -> cooling_plant -> substation -> data_hall -> retention
   order_rank = {
-      "data_hall": 0, "substation": 1, "cooling_plant": 2,
-      "generator_yard": 3, "berm": 4, "stormwater_retention": 5,
+      "generator_yard": 0, "berm": 1, "cooling_plant": 2,
+      "substation": 3, "data_hall": 4, "stormwater_retention": 5,
   }
   ordered = sorted(program, key=lambda p: (order_rank.get(p.get("type", ""), 9), p.get("phase", 1), p.get("id", "")))
 
@@ -376,27 +444,129 @@ def _build_candidate_plan(
     phase = int(prog.get("phase", 1))
     exempt_sb = btype in scc.NON_IMPERVIOUS_TYPES
     dims_list = _candidate_dims(prog, thresh, est_imperv=est_imperv)
+    if btype == "data_hall" and len(dims_list) > 1 and seed_idx > 0:
+      d_rot = ((seed_idx // 7) + len(placed)) % len(dims_list)
+      dims_list = dims_list[d_rot:] + dims_list[:d_rot]
 
     # Rotate grid ordering deterministically by seed_idx
     pts_ordered = grid_pts[seed_idx % len(grid_pts):] + grid_pts[:seed_idx % len(grid_pts)]
-    if btype in scc.HAZARD_TYPES and receptors:
-      # Prefer positions further from receptors
-      pts_ordered = sorted(
-          pts_ordered,
-          key=lambda pt: -min(math.hypot(pt[0] - r["point"][0], pt[1] - r["point"][1]) for r in receptors),
-      )
+    is_noisy = (btype in scc.HAZARD_TYPES) or (float(prog.get("sound_power_db") or 0.0) >= 85.0)
+    if btype == "substation":
+      entries = [u for u in (site.get("utility_entries") or []) if u.get("kind") == "power"]
+      if entries:
+        ep = (float(entries[0]["point"][0]), float(entries[0]["point"][1]))
+        pts_ordered = sorted(
+            pts_ordered,
+            key=lambda pt: math.hypot(pt[0] - ep[0], pt[1] - ep[1]),
+        )
+        k = (seed_idx // 7) % min(8, len(pts_ordered))
+        if k > 0:
+          pts_ordered = [pts_ordered[k]] + pts_ordered[:k] + pts_ordered[k + 1:]
+    elif is_noisy and receptors:
+      # Minimize cumulative worst-case receptor noise (including already-placed sources + 3D screening)
+      lw = float(prog.get("sound_power_db") or 100.0)
+      w0, h0, hm0, _ = dims_list[0]
+      sz = max(hm0, 2.0)
+      placed_obs = [p["footprint"] for p in placed]
+      placed_hts = [p["height_m"] for p in placed]
+      prog_lw = {
+          str(p.get("type")): float(p["sound_power_db"])
+          for p in program
+          if p.get("sound_power_db") is not None
+      }
+      base_lin: list[float] = []
+      for r in receptors:
+        rpt = (float(r["point"][0]), float(r["point"][1]))
+        tot = 0.0
+        for p in placed:
+          plw = prog_lw.get(p["type"])
+          if plw is None:
+            continue
+          pc = scc.centroid(p["footprint"])
+          pd = max(math.hypot(pc[0] - rpt[0], pc[1] - rpt[1]), 1.0)
+          plp = plw - 20.0 * math.log10(pd) - 11.0
+          if scc.sightline_blocked_3d(pc, max(p["height_m"], 2.0), rpt, 1.5, placed_obs, placed_hts, exclude={placed.index(p)}):
+            plp -= 10.0
+          tot += 10.0 ** (plp / 10.0)
+        base_lin.append(tot)
+
+      u_entries = [
+          (float(u["point"][0]), float(u["point"][1]))
+          for u in (site.get("utility_entries") or [])
+          if u.get("kind") == "power"
+      ]
+
+      def _worst_noise(pt: tuple[float, float]) -> float:
+        spt = (pt[0] + w0 / 2.0, pt[1] + h0 / 2.0)
+        worst = -math.inf
+        for idx_r, r in enumerate(receptors):
+          rpt = (float(r["point"][0]), float(r["point"][1]))
+          d = max(math.hypot(spt[0] - rpt[0], spt[1] - rpt[1]), 1.0)
+          lp = lw - 20.0 * math.log10(d) - 11.0
+          if placed_obs and scc.sightline_blocked_3d(spt, sz, rpt, 1.5, placed_obs, placed_hts):
+            lp -= 10.0
+          tot_db = 10.0 * math.log10(base_lin[idx_r] + 10.0 ** (lp / 10.0))
+          if tot_db > worst:
+            worst = tot_db
+        if u_entries and btype == "cooling_plant":
+          du = min(math.hypot(spt[0] - ep[0], spt[1] - ep[1]) for ep in u_entries)
+          worst -= 0.005 * min(du, 150.0)
+        return worst
+
+      pts_ordered = sorted(pts_ordered, key=_worst_noise)
+      if btype in scc.HAZARD_TYPES and seed_idx > 0:
+        k = (seed_idx // 56) % min(3, len(pts_ordered))
+        if k > 0:
+          pts_ordered = [pts_ordered[k]] + pts_ordered[:k] + pts_ordered[k + 1:]
+    elif btype == "data_hall":
+      subs = [b for b in placed if b["type"] == "substation"]
+      if subs:
+        sc = scc.centroid(subs[0]["footprint"])
+        w0, h0, _, _ = dims_list[0]
+
+        def _dh_score(pt: tuple[float, float]) -> float:
+          cx, cy = pt[0] + w0 / 2.0, pt[1] + h0 / 2.0
+          d_sub = math.hypot(cx - sc[0], cy - sc[1])
+          if receptors:
+            min_r = min(
+                math.hypot(cx - float(r["point"][0]), cy - float(r["point"][1]))
+                for r in receptors
+            )
+            if min_r < 170.0:
+              d_sub += (170.0 - min_r) * 5.0
+          return d_sub
+
+        pts_ordered = sorted(pts_ordered, key=_dh_score)
+        k = seed_idx % min(12, len(pts_ordered))
+        if k > 0:
+          pts_ordered = [pts_ordered[k]] + pts_ordered[:k] + pts_ordered[k + 1:]
     elif btype == "berm" and receptors:
       gens = [b for b in placed if b["type"] in scc.HAZARD_TYPES]
       if gens:
         gc = scc.centroid(gens[0]["footprint"])
-        rp = (float(receptors[0]["point"][0]), float(receptors[0]["point"][1]))
-        # Score points by closeness to the segment rp -> gc
         pts_ordered = sorted(
             pts_ordered,
-            key=lambda pt: scc.seg_point_dist(pt, rp, gc),
+            key=lambda pt: (
+                -sum(
+                    1 for r in receptors
+                    if scc.polyline_poly_dist(
+                        [(float(r["point"][0]), float(r["point"][1])), gc],
+                        _rect_poly(pt[0], pt[1], dims_list[0][0], dims_list[0][1]),
+                    ) == 0.0
+                ),
+                max(
+                    scc.seg_point_dist(
+                        (pt[0] + dims_list[0][0] / 2.0, pt[1] + dims_list[0][1] / 2.0),
+                        (float(r["point"][0]), float(r["point"][1])),
+                        gc,
+                    )
+                    for r in receptors
+                ),
+            ),
         )
 
     chosen = None
+    skip_valid = (seed_idx // 7) % 4 if btype == "cooling_plant" and seed_idx > 0 else 0
     for w, h, hm, st in dims_list:
       for x, y in pts_ordered:
         fp = _rect_poly(x, y, w, h)
@@ -404,6 +574,9 @@ def _build_candidate_plan(
             fp, parcel, setback, exclusions, placed,
             exempt_setback=exempt_sb, fire_sep=fire_sep, btype=btype, margin=margin,
         ):
+          if skip_valid > 0:
+            skip_valid -= 1
+            continue
           chosen = {
               "id": bid,
               "type": btype,
