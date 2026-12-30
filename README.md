@@ -1,49 +1,111 @@
-# plan-verify: planner, worker, and verifier on Claude Opus 5.5
+# Plan-Verify: Planner, Worker, and Verifier on Claude Opus 5.5
 
-Builds on [`minimal`](../minimal/) by running the same agent loop across three
-distinct roles (planner, worker, and verifier) in separate conversations using
-`google-cloud/claude-opus-5-5`. Run `diff -u ../minimal/serve.py serve.py` to
-see the exact changes from `minimal`.
+Builds on [`minimal`](../minimal/) by extending the same agent loop into three distinct roles: **Planner, Worker, and Verifier**. Each role operates in a separate conversation using `google-cloud/claude-opus-5-5`.
 
-## How it works
+To inspect the exact changes from the minimal starter, run:
 
-`agent()` wraps `minimal`'s tool-calling loop (including backoff retries and
-context-overflow trimming) as a reusable function that takes a message history,
-a tool list, and a step deadline. `solve()` calls it across three stages:
+```bash
+diff -u ../minimal/serve.py serve.py
+```
 
-1. The planner (`bash`, `read_file`) explores the project files and writes a
-   structured plan covering each required deliverable, its path and format, the
-   engineering method, and how to verify the result.
-2. The worker (`bash`, `read_file`, `write_file`) takes the task instruction and the planner's plan, produces the deliverables, and writes the summary used as `final_message`.
-3. The verifier (`bash`, `read_file`) starts a fresh conversation containing
-   only the task instruction, the plan, and the worker's summary (without the
-   worker's intermediate reasoning). It inspects the generated deliverables and
-   replies either `PASS` or a numbered list of issues. Any issues are fed back
-   into the worker's conversation for a fix round (up to two verify-and-fix
-   rounds total).
+## How It Works
 
-### Time budget allocation
+The implementation wraps `minimal`'s tool-calling loop in a reusable `agent()` function. It retains backoff retries and context-overflow trimming while accepting a message history, tool list, and step deadline.
 
-| Step | Wraps up when |
-|---|---|
-| Planner | 10% of total task time is used (`PLAN_SHARE`) |
-| Worker | 25% of total task time remains (`CHECK_SHARE`) |
-| Verifier | 12.5% of total task time remains |
-| Fix round | 4 minutes remain (`WRAP_UP_SEC`) |
+The main `solve()` function coordinates three stages:
 
-A verification or fix step only starts if at least 2 minutes remain before its
-wrap-up deadline (`MIN_STEP_SEC`); otherwise it is skipped so the harness
-doesn't start a toolless turn. Each step's final wrap-up call gets up to 4
-minutes (`WRAP_UP_SEC`). Like `minimal`, this starter does not call task MCP
-servers, so `kit check` prints a warning at the `mcp` stage.
+### 1. Planner
+
+Tools: `bash`, `read_file`
+
+The planner explores the project files and creates a structured implementation plan covering:
+
+- Every required deliverable.
+- Expected file paths and formats.
+- Engineering methods and implementation strategy.
+- Verification criteria for each deliverable.
+
+### 2. Worker
+
+Tools: `bash`, `read_file`, `write_file`
+
+The worker receives the original task instruction and the planner's implementation plan. It produces the required deliverables, writes the output files, and generates the summary used as `final_message`.
+
+### 3. Verifier
+
+Tools: `bash`, `read_file`
+
+The verifier starts a fresh conversation containing only:
+- The original task instruction.
+- The planner's implementation plan.
+- The worker's final summary.
+
+It does not receive the worker's intermediate reasoning. Instead, it independently inspects the generated deliverables and responds with either:
+
+- `PASS` if the deliverables satisfy the requirements.
+- A numbered list of issues requiring correction.
+
+Any reported issues are sent back to the worker for another implementation pass. The workflow supports up to **two verification-and-fix rounds**.
+
+## Time Budget Allocation
+
+Each role operates within the task's overall time budget.
+
+| Stage | Deadline / Allocation | Constant |
+|---|---|---|
+| Planner | Wraps up after 10% of total task time is used | `PLAN_SHARE` |
+| Worker | Wraps up when 25% of total task time remains | `CHECK_SHARE` |
+| Verifier | Wraps up when 12.5% of total task time remains | Calculated deadline |
+| Fix round | Wraps up when 4 minutes remain | `WRAP_UP_SEC` |
+
+Additional safeguards:
+
+- Verification or fix stages start only when at least 2 minutes remain before their wrap-up deadline (`MIN_STEP_SEC`).
+- Otherwise, the stage is skipped to avoid starting a tool-less turn.
+- Each stage's final wrap-up call receives up to 4 minutes (`WRAP_UP_SEC`).
+
+## Project Files
 
 | File | Purpose |
 |---|---|
-| `serve.py` | Multi-role loop, time budgeting, and role prompts |
-| `taskbridge.py` | Serve protocol implementation (shared across Python samples) |
+| `serve.py` | Multi-role agent loop, time budgeting, and role prompts |
+| `taskbridge.py` | Serve protocol implementation shared across Python samples |
 | `requirements.txt` | Pinned `openai` and `websockets` dependencies |
 | `submission.yaml` | Model declaration, build command, and server startup command |
 
-## Customizing
+## Model Configuration
 
-You can switch `model_api` in `submission.yaml` to any model in [`docs/models.md`](../../docs/models.md). The code reads `OPENAI_BASE_URL`, `OPENAI_API_KEY`, `MODEL_NAME`, and `MAX_OUTPUT_TOKENS` (default `32000`, configurable under `env:`). Role prompts (`PLANNER`, `WORKER`, `VERIFIER`) and time-share constants live at the top of `serve.py`.
+The default model is `google-cloud/claude-opus-5-5`.
+
+You can change `model_api` in `submission.yaml` to another supported model listed in [`docs/models.md`](../../docs/models.md).
+
+The implementation reads the following environment variables:
+
+| Variable | Purpose |
+|---|---|
+| `OPENAI_BASE_URL` | OpenAI-compatible API endpoint |
+| `OPENAI_API_KEY` | API authentication key |
+| `MODEL_NAME` | Model identifier |
+| `MAX_OUTPUT_TOKENS` | Maximum output token budget; defaults to `32000` |
+
+`MAX_OUTPUT_TOKENS` can also be configured through the `env:` section of `submission.yaml`.
+
+## Customization
+
+The following configuration points are available near the top of `serve.py`:
+
+- `PLANNER`: Planner role instructions.
+- `WORKER`: Worker role instructions.
+- `VERIFIER`: Verifier role instructions.
+- `PLAN_SHARE`: Planner time allocation.
+- `CHECK_SHARE`: Worker deadline allocation.
+- `WRAP_UP_SEC`: Final wrap-up time.
+- `MIN_STEP_SEC`: Minimum time required to start a verification or fix stage.
+
+These settings allow you to adjust the balance between planning, implementation, and independent verification.
+
+## Limitations
+
+Like the `minimal` starter, this implementation does not call task MCP servers. Consequently, `kit check` reports a warning at the `mcp` stage.
+
+The planner-worker-verifier architecture improves task decomposition and introduces an independent deliverable review, but successful verification still depends on the quality of the generated artifacts and the verifier's checks.
