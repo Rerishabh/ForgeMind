@@ -1,9 +1,13 @@
 """Verification tests for the isolated `seismic_diaphragm` solver and deliverables."""
 from __future__ import annotations
 
+import contextlib
+import importlib
+import importlib.util
 import json
 import sys
 import tempfile
+import types
 import unittest
 import zipfile
 from pathlib import Path
@@ -15,9 +19,51 @@ ROOT = Path(__file__).resolve().parent.parent
 TASK_DIR = Path(
     "/mnt/c/Users/risha/OneDrive/Documents/ple/runs/plan-verify-20261226-183739/tasks/seismic-diaphragm-shear"
 )
+GRADING_DIR = TASK_DIR / "tests" / "corrino" / "structural_task6_seismic_diaphragm_shear" / "grading"
 ZIP_PATH = ROOT / "artifacts/seismic_diaphragm/output/submission.zip"
 
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from seismic_diaphragm import build_submission_zip, solve_design
+
+
+def _load_isolated_grading(pkg_alias: str, pkg_dir: Path) -> None:
+    if pkg_alias in sys.modules:
+        return
+    init_py = pkg_dir / "__init__.py"
+    if init_py.is_file():
+        spec = importlib.util.spec_from_file_location(
+            pkg_alias,
+            init_py,
+            submodule_search_locations=[str(pkg_dir)],
+        )
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[pkg_alias] = mod
+        spec.loader.exec_module(mod)
+    else:
+        mod = types.ModuleType(pkg_alias)
+        mod.__path__ = [str(pkg_dir)]
+        mod.__package__ = pkg_alias
+        sys.modules[pkg_alias] = mod
+
+
+@contextlib.contextmanager
+def _isolated_grading_env():
+    saved_modules = {
+        k: v for k, v in sys.modules.items() if k == "grading" or k.startswith("grading.")
+    }
+    saved_path = list(sys.path)
+    for k in list(saved_modules):
+        sys.modules.pop(k, None)
+    try:
+        yield
+    finally:
+        for k in [k for k in sys.modules if k == "grading" or k.startswith("grading.")]:
+            sys.modules.pop(k, None)
+        sys.modules.update(saved_modules)
+        sys.path[:] = saved_path
 
 
 class SeismicDiaphragmTests(unittest.TestCase):
@@ -81,15 +127,14 @@ class SeismicDiaphragmTests(unittest.TestCase):
                     self.assertIn(tok, texts)
 
     def test_deterministic_regeneration_and_official_grader(self) -> None:
-        d1, _, c1 = solve_design(TASK_DIR)
-        d2, _, c2 = solve_design(TASK_DIR)
+        with _isolated_grading_env():
+            d1, _, c1 = solve_design(TASK_DIR)
+            d2, _, c2 = solve_design(TASK_DIR)
         self.assertEqual(d1, d2)
         self.assertAlmostEqual(c1["total"], c2["total"], places=6)
 
-        gparent = str(TASK_DIR / "tests" / "corrino" / "structural_task6_seismic_diaphragm_shear")
-        if gparent not in sys.path:
-            sys.path.insert(0, gparent)
-        from grading.grade import grade  # type: ignore
+        _load_isolated_grading("_seismic_grading", GRADING_DIR)
+        grade = importlib.import_module("_seismic_grading.grade").grade
 
         for split in ("dev", "heldout"):
             res = grade(str(ZIP_PATH), split=split)

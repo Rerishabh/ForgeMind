@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
+import importlib
+import importlib.util
 import json
 import sys
 import zipfile
@@ -20,22 +23,56 @@ if not PLE_TASK_DIR.exists():
     PLE_TASK_DIR = Path(
         r"C:\Users\risha\OneDrive\Documents\ple\runs\plan-verify-20261226-183739\tasks\wind-diaphragm-shear"
     )
-GRADING_PKG_PARENT = PLE_TASK_DIR / "tests" / "corrino" / "structural_task5_wind_diaphragm_shear"
+GRADING_DIR = PLE_TASK_DIR / "tests" / "corrino" / "structural_task5_wind_diaphragm_shear" / "grading"
 
 if str(FORGEMIND_ROOT) not in sys.path:
     sys.path.insert(0, str(FORGEMIND_ROOT))
-if str(GRADING_PKG_PARENT) not in sys.path:
-    sys.path.insert(0, str(GRADING_PKG_PARENT))
 
-from grading.grade import grade
 from wind_diaphragm.deliverables import build_submission_zip
 from wind_diaphragm.solver import solve_design
+
+
+def _load_isolated_grading(pkg_alias: str, pkg_dir: Path) -> None:
+    if pkg_alias in sys.modules:
+        return
+    spec = importlib.util.spec_from_file_location(
+        pkg_alias,
+        pkg_dir / "__init__.py",
+        submodule_search_locations=[str(pkg_dir)],
+    )
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[pkg_alias] = mod
+    spec.loader.exec_module(mod)
+
+
+@contextlib.contextmanager
+def _isolated_grading_env():
+    saved_modules = {
+        k: v for k, v in sys.modules.items() if k == "grading" or k.startswith("grading.")
+    }
+    saved_path = list(sys.path)
+    for k in list(saved_modules):
+        sys.modules.pop(k, None)
+    try:
+        yield
+    finally:
+        for k in [k for k in sys.modules if k == "grading" or k.startswith("grading.")]:
+            sys.modules.pop(k, None)
+        sys.modules.update(saved_modules)
+        sys.path[:] = saved_path
+
+
+_load_isolated_grading("_wind_grading", GRADING_DIR)
+grade = importlib.import_module("_wind_grading.grade").grade
+min_embeds = importlib.import_module("_wind_grading.cost").min_embeds
 
 
 @pytest.fixture(scope="module")
 def solved_bundle(tmp_path_factory: pytest.TempPathFactory) -> dict:
     out_zip = tmp_path_factory.mktemp("wind_sub") / "submission.zip"
-    sol = build_submission_zip(out_zip, task_dir=PLE_TASK_DIR)
+    with _isolated_grading_env():
+        sol = build_submission_zip(out_zip, task_dir=PLE_TASK_DIR)
     dev_res = grade(str(out_zip), split="dev")
     held_res = grade(str(out_zip), split="heldout")
     return {
@@ -61,7 +98,6 @@ def test_solver_constraints_and_cost(solved_bundle: dict) -> None:
     assert sol["gci"] <= T["limits"]["gci_max"]
 
     # Embed minimums
-    from grading.cost import min_embeds
     for rows in T["panels"].values():
         for p in rows:
             mark = p["mark"]
@@ -136,8 +172,9 @@ def test_official_grader_dev_and_heldout(solved_bundle: dict) -> None:
 
 
 def test_solver_determinism() -> None:
-    s1 = solve_design(task_dir=PLE_TASK_DIR)
-    s2 = solve_design(task_dir=PLE_TASK_DIR)
+    with _isolated_grading_env():
+        s1 = solve_design(task_dir=PLE_TASK_DIR)
+        s2 = solve_design(task_dir=PLE_TASK_DIR)
     assert s1["design"].deck == s2["design"].deck
     assert s1["design"].chords == s2["design"].chords
     assert s1["design"].embeds == s2["design"].embeds
