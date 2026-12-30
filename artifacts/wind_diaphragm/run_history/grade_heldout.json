@@ -1,0 +1,4608 @@
+{
+  "status": "ok",
+  "parse_ok": true,
+  "combined_score": 0.7423321724558595,
+  "split": "heldout",
+  "parse_errors": [],
+  "bound": 171415.15,
+  "register": {
+    "matched": [
+      "R001",
+      "R002",
+      "R003",
+      "R004",
+      "R005",
+      "R006",
+      "R007",
+      "R008",
+      "R009",
+      "R010",
+      "R011",
+      "R012",
+      "R013",
+      "R014",
+      "R015",
+      "R016",
+      "R017",
+      "R018",
+      "R019",
+      "R020",
+      "R021",
+      "R022",
+      "R023",
+      "R024",
+      "R025",
+      "R026",
+      "R027",
+      "R028",
+      "R029",
+      "R030",
+      "R031",
+      "R032",
+      "R033",
+      "R034",
+      "R035",
+      "R036",
+      "R037",
+      "R038",
+      "R039",
+      "R040",
+      "R041",
+      "R042",
+      "R043",
+      "R044",
+      "R045",
+      "R046",
+      "R047",
+      "R048",
+      "R049",
+      "R050",
+      "R051",
+      "R052"
+    ],
+    "wrong_rows": 0,
+    "rows_filed": 52,
+    "neutral_rows": 0,
+    "rows_judged": 52,
+    "recall_hard": 1.0,
+    "recall_all": 1.0,
+    "precision": 1.0,
+    "registered_families": [
+      "D1_GOVERNING",
+      "D2_KZT",
+      "D3_KE",
+      "D4_QH",
+      "D5_SCREEN",
+      "D6_ASBUILT_DOOR",
+      "D7_ASD",
+      "D8_MODEL",
+      "F10_REACT_AGREE",
+      "F11_LINELOAD_AGREE",
+      "F12_CHORD_AGREE",
+      "F13_DRIFT_AGREE",
+      "F1_DECK_CAPACITY",
+      "F2_CHORD_CAPACITY",
+      "F3_COLLECTOR_CAPACITY",
+      "F4_PIER_BASE",
+      "F5_EMBED_CAPACITY",
+      "F6_OVERTURNING",
+      "F7_DIAPH_DRIFT",
+      "F8_PIER_DRIFT",
+      "F9_SHEAR_AGREE",
+      "G10_CAP",
+      "G11_EMBED_SPACING",
+      "G12_DXF",
+      "G13_PDF",
+      "G14_SCHEDULE",
+      "G15_GCI",
+      "G1_FOOTPRINT",
+      "G2_PARAPET_HEIGHT",
+      "G3_PIERS",
+      "G4_ZONE_ASSIGN",
+      "G5_TYPE_CAP",
+      "G6_CATALOGUE",
+      "G7_CHORD_ASSIGN",
+      "G8_SPAN_FACTOR",
+      "G9_ASD_CAPACITY"
+    ],
+    "touched_families": [
+      "D1_GOVERNING",
+      "D2_KZT",
+      "D3_KE",
+      "D4_QH",
+      "D5_SCREEN",
+      "D6_ASBUILT_DOOR",
+      "D7_ASD",
+      "D8_MODEL",
+      "F10_REACT_AGREE",
+      "F11_LINELOAD_AGREE",
+      "F12_CHORD_AGREE",
+      "F13_DRIFT_AGREE",
+      "F1_DECK_CAPACITY",
+      "F2_CHORD_CAPACITY",
+      "F3_COLLECTOR_CAPACITY",
+      "F4_PIER_BASE",
+      "F5_EMBED_CAPACITY",
+      "F6_OVERTURNING",
+      "F7_DIAPH_DRIFT",
+      "F8_PIER_DRIFT",
+      "F9_SHEAR_AGREE",
+      "G10_CAP",
+      "G11_EMBED_SPACING",
+      "G12_DXF",
+      "G13_PDF",
+      "G14_SCHEDULE",
+      "G15_GCI",
+      "G1_FOOTPRINT",
+      "G2_PARAPET_HEIGHT",
+      "G3_PIERS",
+      "G4_ZONE_ASSIGN",
+      "G5_TYPE_CAP",
+      "G6_CATALOGUE",
+      "G7_CHORD_ASSIGN",
+      "G8_SPAN_FACTOR",
+      "G9_ASD_CAPACITY"
+    ],
+    "precision_floor": 0.6
+  },
+  "installed_cost": 300436.53,
+  "cost_parts": {
+    "total": 300436.53,
+    "deck": 209884.0,
+    "chord": 14722.53,
+    "embed": 36630.0,
+    "tiedown": 39200.0
+  },
+  "objective_raw": 0.5705536207597657,
+  "feasible_all_scenarios": true,
+  "objective_paid": 0.5705536207597657,
+  "mean_p": 1.0,
+  "hard_rate": 1.0,
+  "full_compliance_rate": 1.0,
+  "mean_objective": 0.5705536207597657,
+  "max_deflection_in": 0.3088764854676258,
+  "max_unit_shear_plf": 716.9961811930747,
+  "scenarios": {
+    "W02": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W03": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W05": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W06": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W08": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W10": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    },
+    "W11": {
+      "p": 1.0,
+      "failed": [],
+      "unregistered": []
+    }
+  },
+  "_detail": {
+    "W01": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.309,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.042,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W02": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.292,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.038,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W03": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.155,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.017,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W04": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.242,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.039,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W05": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.266,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.042,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W06": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.262,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.036,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W07": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.184,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.017,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W08": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.274,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.041,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W09": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.242,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.027,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W10": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.223,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.035,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W11": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.115,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.016,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    },
+    "W12": {
+      "families": {
+        "G1_FOOTPRINT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "extra": []
+          }
+        },
+        "G2_PARAPET_HEIGHT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "matched": 73
+          }
+        },
+        "G3_PIERS": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "unmatched": 0,
+            "n_sub": 73,
+            "n_ref": 73
+          }
+        },
+        "G4_ZONE_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_assigned": 12,
+            "n_zones": 12
+          }
+        },
+        "G5_TYPE_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "distinct": [
+              "D18-36/9-4",
+              "D20-36/9-4"
+            ],
+            "cap": 4
+          }
+        },
+        "G6_CATALOGUE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad_deck": [],
+            "bad_chord": []
+          }
+        },
+        "G7_CHORD_ASSIGN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G8_SPAN_FACTOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G9_ASD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G10_CAP": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "cost": 300436.53,
+            "cap": 310000.0
+          }
+        },
+        "G11_EMBED_SPACING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "G12_DXF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "layers_found": 7,
+            "dirs": true,
+            "asd": true,
+            "entities": 76,
+            "on_layer": {
+              "S-DIAP-SHEAR": 12,
+              "S-WALL-REAC": 12,
+              "S-CHRD": 12
+            }
+          }
+        },
+        "G13_PDF": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "pages": 4,
+            "page_size_pt": [
+              612.0,
+              792.0
+            ],
+            "sections_found": 7,
+            "missing": [],
+            "sections_required": 7
+          }
+        },
+        "G14_SCHEDULE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_diaph": 216,
+            "n_wall": 72,
+            "n_chord": 144,
+            "n_drift": 24,
+            "placeholders": 0,
+            "cost_rows": 300437.0
+          }
+        },
+        "G15_GCI": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "h_ok": true,
+            "elements_ok": true,
+            "gci": 0.0019
+          }
+        },
+        "F1_DECK_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n_over": 0,
+            "worst": []
+          }
+        },
+        "F2_CHORD_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F3_COLLECTOR_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F4_PIER_BASE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F5_EMBED_CAPACITY": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F6_OVERTURNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F7_DIAPH_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.118,
+            "limit": 0.55
+          }
+        },
+        "F8_PIER_DRIFT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "max_in": 0.013,
+            "limit": 0.84
+          }
+        },
+        "F9_SHEAR_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "n": 18,
+            "bad": []
+          }
+        },
+        "F10_REACT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F11_LINELOAD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F12_CHORD_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "F13_DRIFT_AGREE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": []
+          }
+        },
+        "D1_GOVERNING": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "bad": [],
+            "claimed": {
+              "S": [
+                "W07"
+              ],
+              "E": [
+                "W05"
+              ],
+              "N2": [
+                "W03"
+              ],
+              "E2": [
+                "W01"
+              ],
+              "N1": [
+                "W07"
+              ],
+              "W": [
+                "W01"
+              ]
+            }
+          }
+        },
+        "D2_KZT": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              1.19
+            ]
+          }
+        },
+        "D3_KE": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              0.867077
+            ]
+          }
+        },
+        "D4_QH": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              28.7458
+            ]
+          }
+        },
+        "D5_SCREEN": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "stated": [
+              36.0
+            ]
+          }
+        },
+        "D6_ASBUILT_DOOR": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "value": "S14",
+            "named": [
+              "S14"
+            ]
+          }
+        },
+        "D7_ASD": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "combination": "0.6W",
+            "omega": 2.35
+          }
+        },
+        "D8_MODEL": {
+          "satisfied": true,
+          "registered": true,
+          "engineered": true,
+          "detail": {
+            "method": "semi-rigid",
+            "level": "L2"
+          }
+        }
+      },
+      "p": 1.0,
+      "hard_engineered": true,
+      "all_engineered": true,
+      "hard_satisfied": true
+    }
+  }
+}
